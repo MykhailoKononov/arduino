@@ -69,7 +69,6 @@ def submit_password(password: str, x_api_key: str = Header(None)):
 
     if time.time() > current_alarm["expires_at"]:
         current_alarm["status"] = "bad"
-        current_alarm.clear()
         return {"status": "expired"}
 
     if password == CORRECT_PASSWORD:
@@ -78,5 +77,4 @@ def submit_password(password: str, x_api_key: str = Header(None)):
         current_alarm["status"] = "bad"
 
     status = current_alarm["status"]
-    current_alarm.clear()
     return {"status": status}
