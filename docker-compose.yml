@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+
+  bot:
+    build: ./bot
+    depends_on:
+      - api
+    env_file:
+      - .env
